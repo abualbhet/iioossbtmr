@@ -45,3 +45,21 @@ jobs:
         with:
           name: BossTimer-unsigned-ipa
           path: BossTimer.ipa
+
+      - name: Build simulator app
+        run: |
+          xcodebuild build \
+            -project BossTimer.xcodeproj \
+            -scheme BossTimer \
+            -sdk iphonesimulator \
+            -configuration Debug \
+            -derivedDataPath build-sim \
+            CODE_SIGNING_ALLOWED=NO
+          cd build-sim/Build/Products/Debug-iphonesimulator
+          zip -qr "$GITHUB_WORKSPACE/BossTimer-sim.zip" BossTimer.app
+
+      - name: Upload simulator artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: BossTimer-simulator
+          path: BossTimer-sim.zip
